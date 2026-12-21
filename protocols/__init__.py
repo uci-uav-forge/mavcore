@@ -27,6 +27,7 @@ from .request_single_msg_protocol import (
     RequestSingleMessageProtocol as RequestSingleMessageProtocol,
 )
 from .set_home_protocol import SetHomeProtocol as SetHomeProtocol
+from .on_reboot_protocol import OnRebootProtocol as OnRebootProtocol
 from .reboot_protocol import RebootProtocol as RebootProtocol
 
 from .fence_clear_protocol import (
