@@ -17,11 +17,17 @@ class SysStatus(MAVMessage):
         self.present = 0
         self.enabled = 0
         self.health = 0
+        self.voltage_battery = 65535
+        self.current_battery = -1
+        self.battery_remaining = -1
 
     def decode(self, msg):
         self.present = msg.onboard_control_sensors_present
         self.enabled = msg.onboard_control_sensors_enabled
         self.health = msg.onboard_control_sensors_health
+        self.voltage_battery = getattr(msg, "voltage_battery", 65535)
+        self.current_battery = getattr(msg, "current_battery", -1)
+        self.battery_remaining = getattr(msg, "battery_remaining", -1)
 
     def _decode_health(self, value: bool) -> Literal["HEALTHY", "UNHEALTHY", "UNKNOWN"]:
         if self.timestamp == 0.0:

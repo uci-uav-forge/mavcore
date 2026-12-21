@@ -63,6 +63,11 @@ class MAVDevice:
             raise RuntimeError("Connection is not udp or serial.")
         return connection
 
+    @property
+    def port_dead(self) -> bool:
+        """Whether the underlying MAVLink transport reports a dead port."""
+        return self.connection.portdead
+
     def stop_reading(self):
         """
         Will stop the thread that reads messages.
