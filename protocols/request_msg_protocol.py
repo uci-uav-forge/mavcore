@@ -29,7 +29,8 @@ class RequestMessageProtocol(MAVProtocol):
         self.ack_msg = CommandAck()
 
     def run(self, sender, receiver):
-        future_ack = receiver.wait_for_msg(self.ack_msg, blocking=False)
+        if self.wait_for_ack:
+            future_ack = receiver.wait_for_msg(self.ack_msg, blocking=False)
         sender.send_msg(self.mode_msg)
         if self.wait_for_ack:
             future_ack.wait_until_finished()

@@ -1,47 +1,53 @@
-from ..messages.param_request_read_msg import ParamRequestRead
-from ..mavtypes import MAVParamError, Param, ParamEncoding
-from ._param_protocol import _ParamProtocol
+from ..mav_protocol import MAVProtocol
+from ..messages import ParamRequestRead, ParamValue
+from ..mavtypes.param_types import Param
+import threading
 
 
-class ParamReadProtocol(_ParamProtocol):
-    """
-    Reads one parameter by name (or by index if param_index >= 0) with PARAM_REQUEST_READ.
-    ArduPilot does not reply for a parameter that does not exist, so that times out.
+PARAM_REQUEST_TIMEOUT = 5.0  # seconds to wait in between messages before giving up
 
-    After running:
-        success: whether the parameter was read
-        param: the parameter, None if not read
-        error: MAVParamError from the vehicle, UNKNOWN on timeout, None on success
-    """
-
+class ParamReadProtocol(MAVProtocol):
     def __init__(
         self,
-        param_id: str = "",
-        param_index: int = -1,
+        param_name: str,
         target_system: int = 1,
         target_component: int = 1,
-        encoding: ParamEncoding = ParamEncoding.C_CAST,
-        timeout_s: float = 1.0,
-        retries: int = 3,
     ):
-        super().__init__(target_system, target_component, encoding, timeout_s, retries)
-        ParamRequestRead(param_id, param_index)  # Raises early on a bad param_id
-        self.param_id = param_id
-        self.param_index = param_index
-
-        self.success = False
+        super().__init__()
+        self.target_system = target_system
+        self.target_component = target_component
+        self.param_name = param_name
+        self.finished = False
         self.param: Param | None = None
-        self.error: MAVParamError | None = None
+        self._received = threading.Event()
+        self._thread = None
+
+        self.request = ParamRequestRead(param_name, target_system, target_component)
 
     def run(self, sender, receiver):
-        self.success, self.param, self.error = False, None, None
-        self._start_listening(receiver)
-        try:
-            result = self._read(sender, self.param_id, self.param_index)
-        finally:
-            self._stop_listening(receiver)
+        self.finished = False
+        self.param = None
+        self._received.clear()
+        self._thread = threading.Thread(target=self._receive_params, args=(sender, receiver), daemon=True)
+        self._thread.start()
 
-        if isinstance(result, Param):
-            self.success, self.param = True, result
-        else:
-            self.error = result
+    def _receive_params(self, sender, receiver):
+        listener = ParamValue(self._param_value_callback, self.target_system, self.target_component)
+        receiver.add_listener(listener)
+        try:
+            if not sender.connection.portdead:
+                sender.send_msg(self.request)
+                self._received.wait(PARAM_REQUEST_TIMEOUT)
+        finally:
+            receiver.remove_listener(listener)
+            listener.end = True
+            self.finished = True
+
+    def stop(self):
+        self._received.set()
+        self._thread.join()
+
+    def _param_value_callback(self, msg: ParamValue):
+        if msg.matched_source and msg.param_name == self.param_name and self.param is None:
+            self.param = Param(msg.param_name, msg.param_value, msg.param_type, msg.param_index)
+            self._received.set()

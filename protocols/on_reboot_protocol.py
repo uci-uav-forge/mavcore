@@ -1,20 +1,12 @@
 import threading
-from typing import Callable
-import time
+from collections.abc import Callable
 
 from ..mav_protocol import MAVProtocol
-from ..mav_receiver import Receiver
-from ..mav_sender import Sender
-from ..messages import ParamRequestRead, ParamValue
+from .param_read_protocol import ParamReadProtocol
 
 
 class OnRebootProtocol(MAVProtocol):
-    """Monitor ArduPilot's STAT_BOOTCNT until stop() is called.
-
-    The first reply establishes boot_count silently. Each subsequent change
-    updates boot_count and calls callback() on the listener thread. A missed
-    reply leaves the previous count intact.
-    """
+    """Establish a baseline, then report changes to STAT_BOOTCNT until stopped."""
 
     def __init__(
         self,
@@ -29,51 +21,33 @@ class OnRebootProtocol(MAVProtocol):
         self.callback = callback
         self.poll_interval_s = poll_interval_s
         self.boot_count: int | None = None
-        self._request = ParamRequestRead(
-            "STAT_BOOTCNT", target_system=target_system, target_component=target_component
-        )
-        self._stop = False
-        self._thread: threading.Thread | None = None
+        self._read = ParamReadProtocol("STAT_BOOTCNT", target_system, target_component)
+        self._stop = threading.Event()
+        self._thread = None
 
-    def _on_value(self, reply: ParamValue):
-        param = reply.param
-        if (
-            self._stop
-            or param is None
-            or param.name != self._request.param_id
-            or param.system != self._request.target_system
-            or param.component != self._request.target_component
-        ):
-            return
-
-        previous = self.boot_count
-        self.boot_count = int(param.value)
-        if previous is not None and previous != self.boot_count:
-            self.callback()
-
-    def run(self, sender: Sender, receiver: Receiver):
+    def run(self, sender, receiver):
         if self._thread is not None and self._thread.is_alive():
             raise RuntimeError("OnRebootProtocol is already running")
         self.boot_count = None
-        self._listener = ParamValue(cb=self._on_value)
-        receiver.add_listener(self._listener)
+        self._stop.clear()
         self._thread = threading.Thread(
             target=self._poll, args=(sender, receiver), daemon=True
         )
         self._thread.start()
 
-    def _poll(self, sender: Sender, receiver: Receiver):
-        while not self._stop:
-            if not sender.connection.portdead:
-                sender.send_msg(self._request)
-            time.sleep(self.poll_interval_s)
-        receiver.remove_listener(self._listener)
-        self._listener.end = True
+    def _poll(self, sender, receiver):
+        while not self._stop.is_set():
+            self._read.run(sender, receiver)
+            self._stop.wait(self.poll_interval_s)
+            self._read.stop()
+            if self._stop.is_set() or self._read.param is None:
+                continue
+            previous = self.boot_count
+            self.boot_count = int(self._read.param.value)
+            if previous is not None and previous != self.boot_count:
+                self.callback()
 
     def stop(self):
-        """Stop polling and unregister the parameter listener."""
-        self._stop = True
-        if self._thread is not None:
+        self._stop.set()
+        if self._thread is not None and self._thread is not threading.current_thread():
             self._thread.join()
-        self._thread = None
-        self._stop = False
