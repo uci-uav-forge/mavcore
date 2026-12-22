@@ -24,6 +24,8 @@ class StatusText(MAVMessage):
         super().__init__("STATUSTEXT", callback_func=cb)
         self.text = text
         self.severity = severity
+        self.src_sys = -1
+        self.src_comp = -1
 
     def encode(self, system_id, component_id):
         return dialect.MAVLink_statustext_message(
@@ -31,6 +33,8 @@ class StatusText(MAVMessage):
         )
 
     def decode(self, msg):
+        self.src_sys = msg.get_srcSystem()
+        self.src_comp = msg.get_srcComponent()
         self.text = str(msg.text)
         self.severity = MAVSeverity(msg.severity)
 
