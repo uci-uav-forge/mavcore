@@ -1,7 +1,8 @@
-from typing import Any, Callable
-import time
-import threading
 import queue
+import threading
+import time
+from collections.abc import Callable
+from typing import Any
 
 
 def thread_safe(func):
@@ -51,7 +52,7 @@ class MAVMessage:
         one slow listener does not block others from being processed. There will be a queue of up to 15 messages
         for each listener. If the queue is full, the oldest message will be dropped.
         """
-        self._msg_queue: "queue.Queue[Any]" = queue.Queue(maxsize=15)
+        self._msg_queue: queue.Queue[Any] = queue.Queue(maxsize=15)
         self._decodethread: None | threading.Thread = None
         self._queuelock = threading.Lock()
         self.end = False
@@ -185,7 +186,6 @@ class MAVMessage:
         """
         Returns this MAVMessage as a pymavlink friendly message.
         """
-        pass
 
     @thread_safe
     def _decode(self, msg):
@@ -200,7 +200,6 @@ class MAVMessage:
         """
         Transforms this MAVMessage based off of a pymavlink message that was received.
         """
-        pass
 
     @thread_safe
     def __repr__(self) -> str:

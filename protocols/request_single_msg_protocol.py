@@ -1,5 +1,5 @@
 from ..mav_protocol import MAVProtocol
-from ..messages import RequestSingleMessage, IntervalMessageID
+from ..messages import IntervalMessageID, RequestSingleMessage
 from ..messages.command_ack_msg import CommandAck
 
 

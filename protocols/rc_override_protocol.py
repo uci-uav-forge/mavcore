@@ -1,6 +1,7 @@
+import numpy as np
+
 from ..mav_protocol import MAVProtocol
 from ..messages import RCOverride
-import numpy as np
 
 
 class RCOverrideProtocol(MAVProtocol):

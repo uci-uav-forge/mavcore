@@ -1,14 +1,14 @@
-from ..mav_protocol import MAVProtocol
-from ..messages import ParamRequestList, ParamValue
-from ..mavtypes.param_types import Param
 import threading
 import time
 
+from ..mav_protocol import MAVProtocol
+from ..mavtypes.param_types import Param
+from ..messages import ParamRequestList, ParamValue
 
 PARAM_REQUEST_TIMEOUT = 5.0  # seconds to wait in between messages before giving up
 
-class ParamRequestListProtocol(MAVProtocol):
 
+class ParamRequestListProtocol(MAVProtocol):
     def __init__(
         self,
         target_system: int = 1,
@@ -24,18 +24,24 @@ class ParamRequestListProtocol(MAVProtocol):
         self._last_time = time.time()
         self._thread = None
 
-        self.param_request_list_msg = ParamRequestList(self.target_system, self.target_component)
+        self.param_request_list_msg = ParamRequestList(
+            self.target_system, self.target_component
+        )
 
     def run(self, sender, receiver):
         self.params = []
         self._indices.clear()
         self.count = -1
         self.finished = False
-        self._thread = threading.Thread(target=self._receive_params, args=(sender, receiver), daemon=True)
+        self._thread = threading.Thread(
+            target=self._receive_params, args=(sender, receiver), daemon=True
+        )
         self._thread.start()
 
     def _receive_params(self, sender, receiver):
-        listener = ParamValue(self._param_value_callback, self.target_system, self.target_component)
+        listener = ParamValue(
+            self._param_value_callback, self.target_system, self.target_component
+        )
         receiver.add_listener(listener)
         try:
             if sender.connection.portdead:
@@ -58,5 +64,7 @@ class ParamRequestListProtocol(MAVProtocol):
             return
         self._indices.add(msg.param_index)
         self.count = msg.param_count
-        self.params.append(Param(msg.param_name, msg.param_value, msg.param_type, msg.param_index))
+        self.params.append(
+            Param(msg.param_name, msg.param_value, msg.param_type, msg.param_index)
+        )
         self._last_time = time.time()

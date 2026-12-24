@@ -1,5 +1,6 @@
-import pymavlink.dialects.v20.all as dialect
 from enum import Enum
+
+import pymavlink.dialects.v20.all as dialect
 
 from ..mav_message import MAVMessage, thread_safe
 

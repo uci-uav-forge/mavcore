@@ -1,6 +1,6 @@
 import pymavlink.dialects.v20.all as dialect
 
-from ..mav_message import MAVMessage, thread_safe
+from ..mav_message import MAVMessage
 
 
 class Arm(MAVMessage):

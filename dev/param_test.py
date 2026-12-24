@@ -1,7 +1,6 @@
 import sys
 
-import mavcore.mav_device as mav_device
-import mavcore.protocols as protocols
+from mavcore import mav_device, protocols
 
 ########## NOTE THIS WILL ONLY WORK FOR COPTER ##########
 # Usage: python dev/param_test.py [address], default udp:127.0.0.1:14550

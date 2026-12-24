@@ -1,10 +1,11 @@
-from ..mav_protocol import MAVProtocol
-from ..messages import ParamRequestRead, ParamValue
-from ..mavtypes.param_types import Param
 import threading
 
+from ..mav_protocol import MAVProtocol
+from ..mavtypes.param_types import Param
+from ..messages import ParamRequestRead, ParamValue
 
 PARAM_REQUEST_TIMEOUT = 5.0  # seconds to wait in between messages before giving up
+
 
 class ParamReadProtocol(MAVProtocol):
     def __init__(
@@ -28,11 +29,15 @@ class ParamReadProtocol(MAVProtocol):
         self.finished = False
         self.param = None
         self._received.clear()
-        self._thread = threading.Thread(target=self._receive_params, args=(sender, receiver), daemon=True)
+        self._thread = threading.Thread(
+            target=self._receive_params, args=(sender, receiver), daemon=True
+        )
         self._thread.start()
 
     def _receive_params(self, sender, receiver):
-        listener = ParamValue(self._param_value_callback, self.target_system, self.target_component)
+        listener = ParamValue(
+            self._param_value_callback, self.target_system, self.target_component
+        )
         receiver.add_listener(listener)
         try:
             if not sender.connection.portdead:
@@ -48,6 +53,12 @@ class ParamReadProtocol(MAVProtocol):
         self._thread.join()
 
     def _param_value_callback(self, msg: ParamValue):
-        if msg.matched_source and msg.param_name == self.param_name and self.param is None:
-            self.param = Param(msg.param_name, msg.param_value, msg.param_type, msg.param_index)
+        if (
+            msg.matched_source
+            and msg.param_name == self.param_name
+            and self.param is None
+        ):
+            self.param = Param(
+                msg.param_name, msg.param_value, msg.param_type, msg.param_index
+            )
             self._received.set()

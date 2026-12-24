@@ -1,5 +1,6 @@
-from enum import IntEnum
 from dataclasses import dataclass
+from enum import IntEnum
+
 
 class MAVParamType(IntEnum):
     UNKNOWN = -1
@@ -13,6 +14,7 @@ class MAVParamType(IntEnum):
     INT64 = 8
     REAL32 = 9
     REAL64 = 10
+
 
 @dataclass
 class Param:

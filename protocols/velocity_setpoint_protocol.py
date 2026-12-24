@@ -1,8 +1,10 @@
-from ..mav_protocol import MAVProtocol
-from ..messages import SetpointVelocity, CommandAck, LocalPositionNED
-from ..mavtypes import Waypoint
 import time
+
 import numpy as np
+
+from ..mav_protocol import MAVProtocol
+from ..mavtypes import Waypoint
+from ..messages import CommandAck, LocalPositionNED, SetpointVelocity
 
 
 class VelocitySetpointProtocol(MAVProtocol):

@@ -1,5 +1,5 @@
 from ..mav_protocol import MAVProtocol
-from ..messages import Takeoff, CommandAck
+from ..messages import CommandAck, Takeoff
 
 
 class TakeoffProtocol(MAVProtocol):

@@ -1,7 +1,6 @@
+from typing import NamedTuple, TypeVar
+
 import numpy as np
-from typing import TypeVar
-from typing import NamedTuple
-from dataclasses import dataclass
 from scipy.spatial.transform import Rotation, Slerp
 
 # This is solely for type hinting the interpolate method that can take another Pose as an argument

@@ -1,12 +1,16 @@
-from typing import Callable
+from collections.abc import Callable
 
 from ..mav_message import MAVMessage, thread_safe
 from ..mavtypes.param_types import MAVParamType
 
 
 class ParamValue(MAVMessage):
-
-    def __init__(self, cb_func: Callable[["ParamValue"], None], target_system: int = 1, target_component: int = 1):
+    def __init__(
+        self,
+        cb_func: Callable[["ParamValue"], None],
+        target_system: int = 1,
+        target_component: int = 1,
+    ):
         super().__init__("PARAM_VALUE", callback_func=cb_func)
         self.target_system = target_system
         self.target_component = target_component

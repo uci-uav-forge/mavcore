@@ -1,7 +1,6 @@
-import mavcore.mav_device as mav_device
-import mavcore.messages as messages
-import mavcore.protocols as protocols
 import time
+
+from mavcore import mav_device, messages, protocols
 from mavcore.mavtypes import FlightMode
 
 ########## NOTE THIS WILL ONLY WORK FOR COPTER ##########

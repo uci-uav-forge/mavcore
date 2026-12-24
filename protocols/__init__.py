@@ -32,8 +32,10 @@ from .local_setpoint_protocol import (
     LocalSetpointProtocol as LocalSetpointProtocol,
 )
 from .on_reboot_protocol import OnRebootProtocol as OnRebootProtocol
-from .param_request_list_protocol import ParamRequestListProtocol as ParamRequestListProtocol
 from .param_read_protocol import ParamReadProtocol as ParamReadProtocol
+from .param_request_list_protocol import (
+    ParamRequestListProtocol as ParamRequestListProtocol,
+)
 from .param_set_protocol import ParamSetProtocol as ParamSetProtocol
 from .rc_override_protocol import (
     RCOverrideProtocol as RCOverrideProtocol,

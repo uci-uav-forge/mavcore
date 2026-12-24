@@ -1,10 +1,7 @@
-from enum import Enum
+from enum import IntEnum
 
 from ..mav_message import MAVMessage, thread_safe
 from .mission_request_msg import MissionType
-
-
-from enum import IntEnum
 
 
 class MissionResult(IntEnum):

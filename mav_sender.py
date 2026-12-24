@@ -1,5 +1,6 @@
-import time
 import threading
+import time
+
 import pymavlink.mavutil as utility
 
 from .mav_message import MAVMessage

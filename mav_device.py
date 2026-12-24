@@ -1,11 +1,12 @@
-import pymavlink.mavutil as utility
 import threading
 import time
 
+import pymavlink.mavutil as utility
+
+from .mav_message import MAVMessage
 from .mav_protocol import MAVProtocol
 from .mav_receiver import Receiver
 from .mav_sender import Sender
-from .mav_message import MAVMessage
 
 
 class MAVDevice:

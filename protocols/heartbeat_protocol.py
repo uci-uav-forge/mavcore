@@ -1,6 +1,6 @@
 from ..mav_protocol import MAVProtocol
-from ..mav_sender import Sender
 from ..mav_receiver import Receiver
+from ..mav_sender import Sender
 from ..messages.heartbeat_msg import Heartbeat
 
 
