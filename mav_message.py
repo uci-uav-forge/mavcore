@@ -94,7 +94,7 @@ class MAVMessage:
                 time.sleep(
                     max(0, (1.0 / self.logging_rate) - (time.time() - start_time))
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001 - A user callback must not stop the logging thread.
                 time.sleep(0.1)
                 continue
 

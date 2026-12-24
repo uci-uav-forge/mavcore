@@ -1,4 +1,5 @@
 import time
+from typing import ClassVar
 
 import numpy as np
 
@@ -14,7 +15,7 @@ class VelocitySetpointProtocol(MAVProtocol):
     """
 
     # Speed values for different mission phases (in m/s)
-    SPEED_PROFILES = {
+    SPEED_PROFILES: ClassVar[dict[str, float]] = {
         "cruise": 15.0,
         "approach": 8.0,  # Approaching targets
         "scan": 10.0,

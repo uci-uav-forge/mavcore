@@ -6,13 +6,13 @@ from ..mavtypes import (
 from ..mavtypes import (
     Param as Param,
 )
-from .accel_calibration_msg import AccelCal
+from .accel_calibration_msg import AccelCal as AccelCal
 from .arm_msg import Arm as Arm
 from .attitude_msg import Attitude as Attitude
 from .attitude_quat_msg import AttitudeQuat as AttitudeQuat
 from .attitude_target_msg import SetpointAttitude as SetpointAttitude
 from .autopilot_version_msg import AutopilotVersion as AutopilotVersion
-from .baro_calibration_msg import BaroCal
+from .baro_calibration_msg import BaroCal as BaroCal
 from .battery_status_msg import (
     BatteryFunction as BatteryFunction,
 )
@@ -24,7 +24,7 @@ from .battery_status_msg import (
 )
 from .command_ack_msg import CommandAck as CommandAck
 from .command_ack_msg import MAVResult as MAVResult
-from .compass_calibration_msg import CompassCal
+from .compass_calibration_msg import CompassCal as CompassCal
 from .fence_mission_msgs import (
     FenceMissionClearAll as FenceMissionClearAll,
 )
@@ -40,12 +40,9 @@ from .gps_raw_int_msg import FixType as FixType
 from .gps_raw_int_msg import GPSRaw as GPSRaw
 from .heartbeat_msg import Heartbeat as Heartbeat
 from .heartbeat_msg import MAVState as MAVState
-from .level_calibration_msg import LevelCal
+from .level_calibration_msg import LevelCal as LevelCal
 from .local_position_msg import (
     LocalPosition as LocalPosition,
-)
-from .local_position_msg import (
-    LocalPosition as LocalPositionNED,
 )
 from .mission_ack_msg import MissionAck as MissionAck
 from .mission_ack_msg import MissionResult as MissionResult
@@ -72,9 +69,11 @@ from .setpoint_local_msg import SetpointLocal as SetpointLocal
 from .setpoint_velocity_msg import SetpointVelocity as SetpointVelocity
 from .status_text_msg import MAVSeverity as MAVSeverity
 from .status_text_msg import StatusText as StatusText
-from .sys_status_msg import SysStatus
+from .sys_status_msg import SysStatus as SysStatus
 from .system_time_msg import SystemTime as SystemTime
 from .takeoff_msg import MAVFrame as MAVFrame
 from .takeoff_msg import Takeoff as Takeoff
 from .vfr_hud_msg import VFRHUD as VFRHUD
 from .wind_msg import Wind as Wind
+
+LocalPositionNED = LocalPosition
