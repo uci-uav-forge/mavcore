@@ -1,5 +1,4 @@
 import pymavlink.dialects.v20.all as dialect
-from enum import Enum
 
 from ..mav_message import MAVMessage, thread_safe
 from .request_msg_interval_msg import IntervalMessageID

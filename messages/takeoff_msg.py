@@ -1,5 +1,6 @@
-import pymavlink.dialects.v20.all as dialect
 from enum import Enum
+
+import pymavlink.dialects.v20.all as dialect
 
 from ..mav_message import MAVMessage, thread_safe
 
@@ -26,14 +27,14 @@ class Takeoff(MAVMessage):
         return dialect.MAVLink_command_long_message(
             target_system=int(self.target_system),
             target_component=int(self.target_component),
-            command=int(22),  # MAV_CMD_NAV_TAKEOFF
-            confirmation=int(0),
-            param1=float(0.0),
-            param2=float(0.0),
-            param3=float(0.0),
-            param4=float(0.0),
-            param5=float(0.0),
-            param6=float(0.0),
+            command=22,  # MAV_CMD_NAV_TAKEOFF
+            confirmation=0,
+            param1=0.0,
+            param2=0.0,
+            param3=0.0,
+            param4=0.0,
+            param5=0.0,
+            param6=0.0,
             param7=float(self.alt),  # required to be float
         )
 

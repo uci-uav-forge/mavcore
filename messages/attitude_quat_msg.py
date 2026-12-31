@@ -1,6 +1,6 @@
-from ..mav_message import MAVMessage, thread_safe
-
 import numpy as np
+
+from ..mav_message import MAVMessage, thread_safe
 
 
 class AttitudeQuat(MAVMessage):

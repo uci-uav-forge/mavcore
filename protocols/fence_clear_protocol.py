@@ -1,9 +1,5 @@
-import time
-from ..messages.command_ack_msg import CommandAck
-from pymavlink.dialects.v20 import common as mav
-from ..messages import MissionAck
 from ..mav_protocol import MAVProtocol
-from ..messages import FenceMissionClearAll
+from ..messages import FenceMissionClearAll, MissionAck
 
 
 class FenceClearProtocol(MAVProtocol):

@@ -1,10 +1,12 @@
-from ..mav_protocol import MAVProtocol
-from ..messages.local_position_msg import LocalPosition as LocalPositionNED
-from ..messages.command_ack_msg import CommandAck
-from ..messages.setpoint_local_msg import SetpointLocal
-from ..mavtypes import Waypoint
 import time
+
 import numpy as np
+
+from ..mav_protocol import MAVProtocol
+from ..mavtypes import Waypoint
+from ..messages.command_ack_msg import CommandAck
+from ..messages.local_position_msg import LocalPosition as LocalPositionNED
+from ..messages.setpoint_local_msg import SetpointLocal
 
 
 class LocalSetpointProtocol(MAVProtocol):

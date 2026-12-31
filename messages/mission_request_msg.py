@@ -1,5 +1,6 @@
-from ..mav_message import MAVMessage, thread_safe
 from enum import IntEnum
+
+from ..mav_message import MAVMessage, thread_safe
 
 
 class MissionType(IntEnum):

@@ -1,5 +1,5 @@
-from .mav_sender import Sender
 from .mav_receiver import Receiver
+from .mav_sender import Sender
 
 
 class MAVProtocol:
@@ -14,4 +14,3 @@ class MAVProtocol:
         """
         Uses the sender and receiver to compelete a task according to a protcol. Automatically run when MAVDevice.run_protocol is used.
         """
-        pass

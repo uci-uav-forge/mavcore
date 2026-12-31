@@ -1,12 +1,12 @@
-from ..mav_message import MAVMessage, thread_safe
-from .attitude_msg import Attitude
-from .attitude_quat_msg import AttitudeQuat
-from .local_position_msg import LocalPosition
-from .global_position_msg import GlobalPosition
-
 import bisect
+
 import numpy as np
+
+from ..mav_message import MAVMessage, thread_safe
 from ..mavtypes.mav_pose import Pose
+from .attitude_quat_msg import AttitudeQuat
+from .global_position_msg import GlobalPosition
+from .local_position_msg import LocalPosition
 
 
 class FullPose(MAVMessage):

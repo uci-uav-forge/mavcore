@@ -1,8 +1,9 @@
 import time
+
 import numpy as np
+
 import mavcore
-import mavcore.messages as messages
-import mavcore.protocols as protocols
+from mavcore import messages, protocols
 from mavcore.mavtypes import FlightMode
 
 ########## NOTE THIS WILL ONLY WORK FOR COPTER ##########
@@ -59,8 +60,7 @@ i = 1000
 
 while i > 0:
     gs = np.linalg.norm([imu.xac, imu.yac, imu.zac])
-    if gs > highest:
-        highest = gs
+    highest = max(highest, gs)
     i -= 1
     time.sleep(0.01)
 print(f"highest G: {highest}", flush=True)

@@ -1,4 +1,5 @@
 import numpy as np
+
 from ..mav_message import MAVMessage, thread_safe
 
 

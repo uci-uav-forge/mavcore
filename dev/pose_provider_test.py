@@ -1,9 +1,9 @@
-import mavcore.mav_device as mav_device
-import mavcore.messages as messages
-import mavcore.protocols as protocols
-import time
 import bisect
+import time
+
 import numpy as np
+
+from mavcore import mav_device, messages, protocols
 
 device = mav_device.MAVDevice("udp:127.0.0.1:14550")
 

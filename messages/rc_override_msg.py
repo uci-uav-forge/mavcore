@@ -1,5 +1,6 @@
-import pymavlink.dialects.v20.all as dialect
 import numpy as np
+import pymavlink.dialects.v20.all as dialect
+
 from ..mav_message import MAVMessage, thread_safe
 
 

@@ -1,9 +1,11 @@
+import time
+
+import numpy as np
+
 from ..mav_protocol import MAVProtocol
+from ..messages.attitude_target_msg import SetpointAttitude
 from ..messages.local_position_msg import LocalPosition as LocalPositionNED
 from ..messages.raw_imu_msg import RawIMU
-from ..messages.attitude_target_msg import SetpointAttitude
-import time
-import numpy as np
 
 
 class AttitudeSetpointProtocol(MAVProtocol):
@@ -39,6 +41,5 @@ class AttitudeSetpointProtocol(MAVProtocol):
             sender.send_msg(self.setpoint_msg)
             time.sleep(0.02)
             gs = np.linalg.norm([self.imu.xac, self.imu.yac, self.imu.zac])
-            if gs > highest:
-                highest = gs
+            highest = max(highest, gs)
             # print(f"highest G: {highest}", flush=True)

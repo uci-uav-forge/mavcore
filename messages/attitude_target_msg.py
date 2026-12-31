@@ -1,6 +1,8 @@
-import pymavlink.dialects.v20.all as dialect
 import time
+
 import numpy as np
+import pymavlink.dialects.v20.all as dialect
+
 from ..mav_message import MAVMessage
 
 
@@ -54,7 +56,7 @@ class SetpointAttitude(MAVMessage):
         # 2 ignore body yaw rate
         # 6 ignore attitude (quaternion)
         # 7 ignore thrust
-        self.type_mask = int(type_mask) if type_mask != -1 else int(0b00000111)
+        self.type_mask = int(type_mask) if type_mask != -1 else 0b00000111
 
     def encode(self, system_id, component_id):
         return dialect.MAVLink_set_attitude_target_message(

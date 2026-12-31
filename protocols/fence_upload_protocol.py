@@ -1,10 +1,10 @@
 import time
-from ..messages import MissionAck
-from pymavlink.dialects.v20 import common as mav
+
 from ..mav_protocol import MAVProtocol
 from ..messages import (
     FenceMissionCount,
     FenceMissionItemInt,
+    MissionAck,
     MissionRequestInt,
     MissionType,
 )

@@ -1,7 +1,9 @@
-import pymavlink.dialects.v20.all as dialect
-import time
-import numpy as np
 import math
+import time
+
+import numpy as np
+import pymavlink.dialects.v20.all as dialect
+
 from ..mav_message import MAVMessage
 
 
@@ -44,21 +46,19 @@ class SetpointVelocity(MAVMessage):
             time_boot_ms=int(time.time() * 1000 - self.boot_time_ms),
             target_system=int(self.target_system),
             target_component=int(self.target_component),
-            coordinate_frame=int(1),  # MAV_FRAME_LOCAL_NED
-            type_mask=int(
-                0b0000101111000111
-            ),  # Change type_mask to ignore all but velocity
-            x=float(0.0),
-            y=float(0.0),
-            z=float(0.0),
+            coordinate_frame=1,  # MAV_FRAME_LOCAL_NED
+            type_mask=0b0000101111000111,  # Change type_mask to ignore all but velocity
+            x=0.0,
+            y=0.0,
+            z=0.0,
             vx=float(self.vx),
             vy=float(self.vy),
             vz=float(self.vz),
-            afx=float(0.0),
-            afy=float(0.0),
-            afz=float(0.0),
+            afx=0.0,
+            afy=0.0,
+            afz=0.0,
             yaw=float(target_yaw),
-            yaw_rate=float(0.0),
+            yaw_rate=0.0,
         )
 
     def load(self, velocity: np.ndarray):

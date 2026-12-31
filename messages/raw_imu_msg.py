@@ -1,5 +1,4 @@
-import numpy as np
-from ..mav_message import MAVMessage, thread_safe
+from ..mav_message import MAVMessage
 
 
 class RawIMU(MAVMessage):

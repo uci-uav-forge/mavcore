@@ -34,8 +34,9 @@ class GPSRaw(MAVMessage):
         self.fix_type = FixType(msg.fix_type)
         self.sats = msg.satellites_visible
         self.usec = msg.time_usec
-        self.hacc = msg.h_acc
-        self.vacc = msg.v_acc
+        # MAVLink 1 omits the accuracy extensions entirely.
+        self.hacc = getattr(msg, "h_acc", 0)
+        self.vacc = getattr(msg, "v_acc", 0)
         self.hdop = msg.eph / 100.0 if msg.eph != 65535 else None
         self.vdop = msg.epv / 100.0 if msg.epv != 65535 else None
 

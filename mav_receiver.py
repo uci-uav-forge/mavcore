@@ -1,7 +1,8 @@
-import time
 import threading
+import time
 from queue import Queue
 from typing import Any
+
 from .mav_message import MAVMessage
 
 

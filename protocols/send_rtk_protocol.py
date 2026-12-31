@@ -1,6 +1,5 @@
 from ..mav_protocol import MAVProtocol
 from ..messages.rtk_msg import RTKData
-from ..messages.command_ack_msg import CommandAck
 
 GPS_RTCM_MAX_LENGTH = 180
 

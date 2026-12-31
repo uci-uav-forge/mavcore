@@ -1,7 +1,9 @@
-import pymavlink.dialects.v20.all as dialect
-from enum import IntEnum
-from typing import Any, Callable
 import time
+from collections.abc import Callable
+from enum import IntEnum
+from typing import Any
+
+import pymavlink.dialects.v20.all as dialect
 
 from ..mav_message import MAVMessage, thread_safe
 from ..mavtypes import FlightMode, FlightModePlane

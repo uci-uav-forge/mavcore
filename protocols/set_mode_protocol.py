@@ -1,6 +1,6 @@
 from ..mav_protocol import MAVProtocol
-from ..messages import SetMode
 from ..mavtypes import FlightMode, FlightModePlane
+from ..messages import SetMode
 from ..messages.command_ack_msg import CommandAck
 
 
